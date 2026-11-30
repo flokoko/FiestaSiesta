@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  ChevronRight, ArrowRight, MapPin, ChefHat, ShieldAlert,
+  ChevronRight, ArrowRight, MapPin, ChefHat, ShieldAlert, Activity,
   CalendarPlus, Sunset, CloudRain, Bell,
 } from 'lucide-react'
 import type { TabView } from '../types'
@@ -163,16 +163,17 @@ export default function DayScreen({
       ? `${proposalCount} ${proposalCount === 1 ? 'Vorschlag wartet' : 'Vorschläge warten'} auf eine Entscheidung.`
       : 'Im Reiseplan vorschlagen, alle stimmen ab — der Favorit wird übernommen.'
 
-  // Drei Tagesfunktionen in EINER Reihe. Alles Weitere hängt dort, wo es
+  // Vier Tagesfunktionen in EINER Reihe. Alles Weitere hängt dort, wo es
   // inhaltlich hingehört: Tageskarte und Öffnungszeiten im Reiseplan-Kopf,
-  // Notizen als Zeile am Reiseplan, Bristol/Quiz im „Mehr"-Blatt. Notfall
-  // bleibt hier — im Ernstfall sind zwei Taps zu viel.
+  // Notizen als Zeile am Reiseplan, Quiz im „Mehr"-Blatt. Notfall bleibt ganz
+  // rechts — im Ernstfall sind zwei Taps zu viel.
   // hub: CSS-Anker für das Shared Element — data-hub am Button plus der
   // sharedName im Navigate-Aufruf lassen die Kachel in den Ziel-Kopf morphen
   // (view-transition-name steht in view-transitions.css, gekoppelt an data-vt).
   const hub: Array<{ label: string; icon: typeof MapPin; hubId?: string; onClick: () => void }> = [
     { label: 'Reiseplan', icon: MapPin, hubId: 'plan', onClick: () => onNavigate('plan', { sharedName: 'plan' }) },
     { label: 'Küche', icon: ChefHat, hubId: 'kueche', onClick: () => onNavigate('recipes', { sharedName: 'kueche' }) },
+    { label: 'Bristol', icon: Activity, hubId: 'bristol', onClick: () => onNavigate('bristol', { sharedName: 'bristol' }) },
     { label: 'Notfall', icon: ShieldAlert, onClick: onEmergency },
   ]
 

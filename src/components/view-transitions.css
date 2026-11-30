@@ -84,6 +84,13 @@ html[data-vt='plan'] .day-hub-chip[data-hub='plan'] {
 html[data-vt='plan'] .plan-screen > .list-head {
   view-transition-name: vt-plan;
 }
+/* Bristol hat keinen eigenen Zurück-Pfeil im Kopf, aber denselben Morph. */
+html[data-vt='bristol'] .day-hub-chip[data-hub='bristol'] {
+  view-transition-name: vt-bristol;
+}
+html[data-vt='bristol'] .bristol-screen > .list-head {
+  view-transition-name: vt-bristol;
+}
 
 /* Morph ausformulieren statt dem 220-ms-Root-Schnitt hinterherzulaufen;
    mix-blend-mode: normal verhindert das plus-lighter-Auswaschen des Glasses,
@@ -95,7 +102,11 @@ html[data-vt='plan'] .plan-screen > .list-head {
 :root::view-transition-group(vt-plan),
 :root::view-transition-image-pair(vt-plan),
 :root::view-transition-old(vt-plan),
-:root::view-transition-new(vt-plan) {
+:root::view-transition-new(vt-plan),
+:root::view-transition-group(vt-bristol),
+:root::view-transition-image-pair(vt-bristol),
+:root::view-transition-old(vt-bristol),
+:root::view-transition-new(vt-bristol) {
   animation-duration: 260ms;
   mix-blend-mode: normal;
 }

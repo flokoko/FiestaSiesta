@@ -646,13 +646,15 @@ export default function App() {
   const persons = useMemo(() => participants.map(p => p.name), [participants])
 
 
-  // Wohin der Zurück-Pfeil zeigt: Unterseiten → Domäne, Blatt-Ziele → Heute
+  // Wohin der Zurück-Pfeil zeigt: Unterseiten → Domäne, Blatt-Ziele → Heute.
+  // Bristol gehört seit dem Hub-Kurzbefehl hierher — der Screen hat keinen
+  // eigenen Zurück-Knopf, ohne diesen Eintrag käme man nur über die Nav zurück.
   const backTarget: TabView | null =
     tab === 'notes'
         ? 'plan'
         : tab === 'weather' || tab === 'settings'
           ? 'home'
-          : tab === 'offen' || tab === 'recipes' || tab === 'quiz' || tab === 'plan' || tab === 'karte'
+          : tab === 'offen' || tab === 'recipes' || tab === 'quiz' || tab === 'plan' || tab === 'karte' || tab === 'bristol'
             ? 'home'
             : null
 
